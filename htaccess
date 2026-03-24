@@ -1,0 +1,27 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Block access to sensitive files
+<FilesMatch "^(users\.json|error\.log|\.env|composer\.json|composer\.lock|Dockerfile|docker-compose\.yml)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect users.json from direct access
+<Files "users.json">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Allow only POST requests to index.php for security (optional)
+# <Files "index.php">
+#     <LimitExcept POST>
+#         Order Deny,Allow
+#         Deny from all
+#     </LimitExcept>
+# </Files>
+
+# Custom error pages
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
+ErrorDocument 500 /index.php
